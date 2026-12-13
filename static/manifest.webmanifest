@@ -1,0 +1,16 @@
+{
+  "name": "METALYUM Giriş-Çıkış",
+  "short_name": "METALYUM Giriş-Çıkış",
+  "description": "METALYUM personel giriş-çıkış kaydı",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a4a4f",
+  "theme_color": "#0a4a4f",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
