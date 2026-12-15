@@ -548,14 +548,17 @@ setInterval(()=>{if(SESS&&route==='today'&&!document.hidden&&!document.querySele
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SESS&&!document.querySelector('dialog[open]'))refresh()});
 
 /* ---- login ---- */
+const RM={get(){try{return localStorage.getItem('att_ru')||''}catch(e){return ''}},set(u){try{localStorage.setItem('att_ru',u)}catch(e){}},clear(){try{localStorage.removeItem('att_ru')}catch(e){}}};
+const rmFill=()=>{const u=RM.get();if(u){$('lgU').value=u;$('lgRm').checked=true}};
+rmFill();
 const lgErr=m=>{const x=$('lgErr');x.textContent=m;x.classList.add('show')};
 $('fLogin').addEventListener('submit',async e=>{e.preventDefault();$('lgErr').classList.remove('show');
   const u=$('lgU').value.trim(),p=$('lgP').value;if(!u||!p){lgErr(t('lgEmpty'));return}
-  try{await api('POST','/api/login',{username:u,password:p,remember:$('lgRm').checked});$('lgP').value='';location.hash='';route='today';await refresh();window.scrollTo(0,0)}
+  try{await api('POST','/api/login',{username:u,password:p,remember:$('lgRm').checked});if($('lgRm').checked)RM.set(u);else RM.clear();$('lgP').value='';location.hash='';route='today';await refresh();window.scrollTo(0,0)}
   catch(er){if(er.status===401||er.status===400){lgErr(t('lgBad'));const f=$('fLogin');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}else if(er.status===429)lgErr(t('lgThrottle'));else lgErr(t(er.status===0?'netErr':'srvErr'))}});
 $('lgEye').onclick=()=>{const p=$('lgP');p.type=p.type==='password'?'text':'password'};
 $('lgFg').onclick=e=>{e.preventDefault();lgErr(t('lgForgot'))};
-document.querySelectorAll('.logout').forEach(b=>b.onclick=async()=>{try{await api('POST','/api/logout')}catch(er){}SESS=null;S.recs={};S.users=[];$('lgU').value='';$('lgP').value='';location.hash='';route='today';render()});
+document.querySelectorAll('.logout').forEach(b=>b.onclick=async()=>{try{await api('POST','/api/logout')}catch(er){}SESS=null;S.recs={};S.users=[];$('lgU').value='';$('lgP').value='';$('lgRm').checked=false;rmFill();location.hash='';route='today';render()});
 (async()=>{try{applyBoot(await api('GET','/api/bootstrap'));parseHash();W=monOf(fromIso(TD()));await refresh()}catch(e){render()}})();
 }
 </script>
